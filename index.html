@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#11 • Goal replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07121f;color:#ebf3fb;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--mint:#53e7c0;--rule:#263b4f}main{max-width:min(1360px,159vh);margin:auto;padding:20px 3vw}header,.row,.bar,.controls,.switches,footer{display:flex;align-items:center;gap:12px}header{margin-bottom:16px}h1{font-size:24px;letter-spacing:-.7px;margin:0}b,.tag,small{font-size:11px;letter-spacing:1.6px;font-weight:750;text-transform:uppercase}small{color:#94abc0}header b{background:var(--mint);color:#092434;border-radius:9px;font:bold italic 26px Arial;padding:8px 13px;letter-spacing:-1px}header small{display:block;margin-bottom:3px}.right{margin-left:auto}button{color:#b3c7d8;background:#13273a;border:1px solid transparent;font-size:14px;font-family:inherit;font-weight:600;padding:10px 13px;cursor:pointer;border-radius:7px;touch-action:manipulation}button:hover{color:white;background:#234058}button:focus-visible{outline:2px solid white}button.on{background:#224155;color:var(--mint)}.seg{display:flex;gap:2px;background:#102133;border-radius:9px;padding:3px}.seg button{background:transparent}.seg button.on{background:#29455a;color:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel,.transport{background:#0e2031;border-radius:14px;overflow:hidden;border:1px solid var(--rule)}.panel{display:flex;flex-direction:column}.bar{height:38px;padding:0 16px;justify-content:space-between}.tag{color:var(--mint)}canvas,video{width:100%;display:block}video{aspect-ratio:716/512;background:black}.story{flex:auto;display:flex;justify-content:center;flex-direction:column;padding:12px 5%;border-top:2px solid #31556a}.story h2{font-size:clamp(18px,2vw,29px);margin:6px 0;letter-spacing:-.5px}p{line-height:1.45;color:#adc2d6;margin:0}.transport{margin-top:14px;padding:13px 18px}.row{font:600 13px ui-monospace,monospace;color:#97afc4}.row output{color:white}input{width:100%;accent-color:var(--mint);cursor:pointer;margin:0;height:26px}.controls{margin-top:9px;gap:7px;flex-wrap:wrap}#play{background:var(--mint);color:#062333;min-width:80px}.switches{gap:7px;margin-left:auto}.switches button.on:before{content:'✓ ';color:var(--mint)}footer{padding:14px 2px;color:#9eb5c9;font-size:13px;flex-wrap:wrap}i{display:inline-block;width:12px;height:12px;border:2px solid var(--mint);border-radius:50%;vertical-align:middle;margin-right:6px}.dash{border-top:2px dashed #ff7141;width:22px;display:inline-block;vertical-align:middle;margin-right:6px}details{color:#b5c7d7;font-size:13px}summary{cursor:pointer}details p{max-width:850px;margin-top:8px}.jump{display:flex;gap:7px;margin-top:9px}.jump button{font-size:12px;padding:6px 9px;border:1px solid #345065}.clock{font-variant-numeric:tabular-nums}.hidden{display:none}
+@media(max-width:900px){main{max-width:100%;padding:12px}.story{padding:9px 12px}.story p{font-size:13px}.grid{gap:8px}.bar{height:32px;padding:0 10px}button{padding:9px}.switches{gap:4px}.transport{padding:10px}.jump{margin-top:6px}}
+@media(max-width:680px){main{padding:10px}header{gap:7px;margin-bottom:10px}header b{font-size:21px;padding:6px}header small{display:none}h1{font-size:18px}button{font-size:12px}.grid{display:flex;flex-direction:column}.panel:first-child{position:relative}.panel:first-child .bar{height:28px}.panel:last-child{display:grid;grid-template-columns:48% 52%;align-items:center}.panel:last-child .bar{display:none}.story p{display:none}.story{border:0}.story h2{font-size:16px}.story small{font-size:9px}.jump{gap:4px}.jump button{font-size:11px;padding:6px}.switches{margin:0;width:100%}.switches button{flex:1}.controls{gap:5px;justify-content:space-between}.transport{margin-top:8px}footer{font-size:12px}.tag,small{font-size:10px}}
+</style></head><body>
+<main><header><b>11</b><div><small>Marquette hockey</small><h1>Goal replay</h1></div><div class="seg right"><button id="over" class="on">Overhead</button><button id="angle">Isometric</button></div></header>
+<div class="grid"><section class="panel"><div class="bar"><b>3D reconstruction</b><span class="tag" id="status"></span></div><canvas width="1080" height="1080" id="rink" aria-label="Reconstructed scoring play"></canvas></section>
+<section class="panel"><div class="bar"><b>Original footage</b><small id="frame">Frame 001</small></div><video src="game.mp4" preload="auto" muted playsinline></video>
+<div class="story"><small id="phase"></small><h2 id="headline"></h2><p id="caption"></p><div class="jump"><button data-t="0">Entry</button><button data-t="8.65">Pass</button><button data-t="10.3">Shot</button></div></div></section></div>
+<div class="transport"><div class="row"><output id="clock">00.00</output><input aria-label="Replay position" type="range" min="0" max="13.5" value="0" step="0.001"><span>13.50</span></div>
+<div class="controls"><button id="reset" aria-label="Restart">↺</button><button id="play">▶ Play</button><button id="back" aria-label="Previous frame">◀│</button><button id="next" aria-label="Next frame">│▶</button><div class="seg"><button data-rate=".25">0.25×</button><button data-rate=".5">0.5×</button><button data-rate="1" class="on">1×</button></div>
+<div class="switches"><button id="skates">Skater trails</button><button id="trail" class="on">Puck trail</button><button id="sound">Muted</button></div></div></div>
+<footer><span><i></i>#11 scorer</span><span><span class="dash" style="border-style:solid;border-width:2px 0 0"></span>Puck</span><span><span class="dash"></span>Estimated path</span><span class="right">30 fps · 13.5 seconds</span></footer>
+<details><summary>How to read the reconstruction</summary><p>Skate positions are mapped from a single camera using the goal, circles, boards and blue line. Movement between sampled positions is interpolated. Rings break into dashes during off-camera stretches, including #11 from about 6.4 to 9.0 seconds. Unreadable numbers are omitted.</p><p>The orange trail breaks where the puck is difficult to see, including the far-board exchange, reception and goal-line crossing. The shot is shown in plan. Height, exact contact, stick positions, strides and the goalie’s pad motion are estimates. The replay ends 2.3 seconds after the estimated goal.</p><p>Space plays or pauses. The arrow keys step one frame at a time.</p></details>
+</main><script src="three.min.js"></script><script src="tracks.js"></script><script src="ice.js"></script>
+<script>
+const $=s=>document.querySelector(s),video=$('video'),range=$('input')
+let iso=false,paths=false,flight=true,last=-1,resume=false
+const notes=[
+[0,'Zone entry','The opening carry','The puck enters on the near side as the white jerseys retreat.'],
+[1.82,'Near side','#25 takes over','#25 gathers the puck near the blue line. #11 joins on his right.'],
+[4.9,'Far boards','The play moves wide','The puck moves to the wall. A teammate holds position near the crease.'],
+[6.4,'Off camera','#11 circles out','#11 leaves the frame on the right. The dashed ring shows his estimated route.'],
+[8.98,'High slot','The lane opens','#11 comes back into view as the puck moves off the far boards.'],
+[9.3,'Cross-ice pass','The feed to #11','The puck travels across the zone toward #11, above the circles.'],
+[10.1,'Reception','#11 loads the shot','Watch his trailing skate lift as he transfers his weight forward.'],
+[10.9,'Release','Through traffic','The goalie drops as the shot travels through the slot.'],
+[11.2,'Goal  /  #11','Into the net','The goalie slides across. The exact crossing is hidden by traffic.']]
+function update(t,force=false){
+ t=cl(t,0,D);if(!force&&Math.floor(t*30+.0001)===last)return
+ last=Math.floor(t*30+.0001);range.value=t;$('#clock').textContent=t.toFixed(2).padStart(5,'0')
+ $('#frame').textContent='Frame '+String(Math.min(405,last+1)).padStart(3,'0')
+ let [_,p,h,d]=notes.filter(a=>a[0]<=t).pop();$('#phase').textContent=p;$('#headline').textContent=h;$('#caption').textContent=d
+ $('#status').textContent=t>=11.2?'Goal • 11':inferred(t*30)?'Puck estimated':'Puck tracked'
+ draw(t,iso,paths,flight)
+}
+function tick(){if(video.paused)return;if(video.currentTime>=D){video.pause();seek(D);return}update(video.currentTime);requestAnimationFrame(tick)}
+function seek(t){video.currentTime=cl(t,0,D);update(video.currentTime,true)}
+function start(){if(video.currentTime>=D-.01)seek(0);video.play().catch(()=>{$('#play').textContent='▶ Retry'})}
+video.onplay=()=>{$('#play').textContent='Ⅱ Pause';tick()};video.onpause=()=>$('#play').textContent=video.currentTime>=D?'↻ Replay':'▶ Play'
+$('#play').onclick=()=>video.paused?start():video.pause()
+$('#reset').onclick=()=>{seek(0);start()}
+range.onpointerdown=()=>{resume=!video.paused;video.pause()};range.oninput=()=>seek(+range.value);range.onchange=()=>{if(resume)start();resume=false}
+function step(n){video.pause();seek((Math.floor(video.currentTime*30+.0001)+n)/30+.00001)}
+$('#back').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+function toggle(el,on){el.classList.toggle('on',on);el.setAttribute('aria-pressed',on)}
+function view(k){iso=k;toggle($('#over'),!k);toggle($('#angle'),k);update(video.currentTime,true)}
+$('#over').onclick=()=>view(false);$('#angle').onclick=()=>view(true)
+$('#skates').onclick=e=>{toggle(e.target,paths=!paths);view(iso)}
+$('#trail').onclick=e=>{toggle(e.target,flight=!flight);view(iso)}
+$('#sound').onclick=e=>{video.muted=!video.muted;toggle(e.target,!video.muted);e.target.textContent=video.muted?'Muted':'Sound on'}
+document.querySelectorAll('[data-rate]').forEach(el=>el.onclick=()=>{video.playbackRate=+el.dataset.rate;document.querySelectorAll('[data-rate]').forEach(b=>toggle(b,b==el))})
+document.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>{seek(+el.dataset.t);start()})
+onkeydown=e=>{if(e.target==range)return;if(e.code=='Space'){e.preventDefault();$('#play').click()}if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)}
+update(0,true)
+</script></body></html>
